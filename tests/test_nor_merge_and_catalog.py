@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from geely_cluster.catalog import ImageRecord, find_chains, parse_record, walk_chain  # noqa: E402
 from geely_cluster.nor_merge import merge_nibbles, split_nibbles  # noqa: E402
 from geely_cluster.rla_decoder import InvalidStream, decode_rla  # noqa: E402
+from geely_cluster.rla_encoder import build_record, encode_rla  # noqa: E402
 from geely_cluster.vector_paths import (  # noqa: E402
     CLOSE_PATH, LINE_TO, MOVE_TO, QUAD_TO, parse_block, split_contours, walk_blocks)
 
@@ -197,6 +198,59 @@ def test_vector_walk_blocks_contiguous():
     memory = first + second + b"\xff" * 16
     blocks = walk_blocks(memory, 0)
     assert len(blocks) == 2 and blocks[1].start == blocks[0].end
+
+
+def _random_channels(seed, width, height, bits):
+    import random
+    rng = random.Random(seed)
+    channels = []
+    for bit_count in bits:
+        if bit_count == 0:
+            channels.append([0] * (width * height))
+            continue
+        values, current = [], rng.randrange(1 << bit_count)
+        for _ in range(width * height):
+            mode = rng.random()
+            if mode < 0.5:
+                pass                                              # серия одинаковых значений
+            elif mode < 0.9:
+                current = (current + rng.randint(-3, 3)) % (1 << bit_count)   # плавный градиент
+            else:
+                current = rng.randrange(1 << bit_count)           # шум
+            values.append(current)
+        channels.append(values)
+    return channels
+
+
+def test_rla_encoder_roundtrip_various_layouts():
+    for seed, (width, height, bits) in enumerate([(33, 5, (0, 0, 0, 8)), (40, 4, (4, 0, 0, 0)),
+                                                   (37, 6, (5, 6, 5, 8)), (70, 3, (8, 8, 8, 8)), (1, 2, (7, 8, 8, 0))]):
+        channels = _random_channels(seed, width, height, bits)
+        stream = encode_rla(channels, width, height, bits)
+        assert len(stream) % 4 == 0
+        assert decode_rla(stream, width, height, bits) == channels, (width, height, bits)
+
+
+def test_rla_encoder_is_compact_on_flat_image():
+    channels = [[17] * 640 for _ in range(4)]                     # одноцветная 64x10: пакеты по 32 пикселя
+    stream = encode_rla(channels, 64, 10, (8, 8, 8, 8))
+    assert len(stream) < 400, len(stream)
+
+
+def test_rla_encoder_extreme_deltas_wrap_around():
+    values = [0, 255, 0, 255, 1, 254, 2, 253]                     # скачки через границу 8 бит
+    stream = encode_rla([values], 8, 1, (8,))
+    assert decode_rla(stream, 8, 1, (8,)) == [values]
+
+
+def test_build_record_is_parsed_back():
+    bits = (8, 8, 8, 0)
+    channels = _random_channels(7, 16, 4, bits)
+    payload = encode_rla(channels, 16, 4, bits)
+    record_bytes = build_record(16, 4, 24, 0x08080800, 0x10080000 | 0x00, payload)
+    record = parse_record(record_bytes + bytes([255]) * 32, 0)
+    assert record is not None and (record.width, record.height, record.compression) == (16, 4, 4)
+    assert record.size == len(record_bytes)
 
 
 if __name__ == "__main__":
