@@ -1,0 +1,122 @@
+[
+ {
+  "file": "anim_0x026229D0_900x400_24bpp_x26.gif",
+  "chain": 1,
+  "first_offset": "0x026229D0",
+  "last_offset": "0x0294E2AC",
+  "frames": 26,
+  "source_size": "900x400",
+  "bits_per_pixel": 24,
+  "compression": 4,
+  "gif_size": "480x213",
+  "gif_bytes": 377900
+ },
+ {
+  "file": "anim_0x02978C2C_820x480_24bpp_x75.gif",
+  "chain": 1,
+  "first_offset": "0x02978C2C",
+  "last_offset": "0x033BE39C",
+  "frames": 75,
+  "source_size": "820x480",
+  "bits_per_pixel": 24,
+  "compression": 4,
+  "gif_size": "480x281",
+  "gif_bytes": 968396
+ },
+ {
+  "file": "anim_0x0466C56C_940x480_24bpp_x24.gif",
+  "chain": 1,
+  "first_offset": "0x0466C56C",
+  "last_offset": "0x04C90D30",
+  "frames": 24,
+  "source_size": "940x480",
+  "bits_per_pixel": 24,
+  "compression": 4,
+  "gif_size": "480x245",
+  "gif_bytes": 216510
+ },
+ {
+  "file": "anim_0x04D1AC28_94x58_16bpp_x8.gif",
+  "chain": 2,
+  "first_offset": "0x04D1AC28",
+  "last_offset": "0x04D1F8F8",
+  "frames": 8,
+  "source_size": "94x58",
+  "bits_per_pixel": 16,
+  "compression": 4,
+  "gif_size": "188x116",
+  "gif_bytes": 11678
+ },
+ {
+  "file": "anim_0x04DB811C_81x360_4bpp_x8.gif",
+  "chain": 2,
+  "first_offset": "0x04DB811C",
+  "last_offset": "0x04DBC178",
+  "frames": 8,
+  "source_size": "81x360",
+  "bits_per_pixel": 4,
+  "compression": 4,
+  "gif_size": "162x720",
+  "gif_bytes": 10905
+ },
+ {
+  "file": "anim_0x04DBD760_220x360_4bpp_x8.gif",
+  "chain": 2,
+  "first_offset": "0x04DBD760",
+  "last_offset": "0x04DC5CAC",
+  "frames": 8,
+  "source_size": "220x360",
+  "bits_per_pixel": 4,
+  "compression": 4,
+  "gif_size": "220x360",
+  "gif_bytes": 6908
+ },
+ {
+  "file": "anim_0x04DC8738_248x230_4bpp_x63.gif",
+  "chain": 2,
+  "first_offset": "0x04DC8738",
+  "last_offset": "0x04E3284C",
+  "frames": 63,
+  "source_size": "248x230",
+  "bits_per_pixel": 4,
+  "compression": 4,
+  "gif_size": "248x230",
+  "gif_bytes": 253763
+ },
+ {
+  "file": "anim_0x051D2A3C_160x360_4bpp_x8.gif",
+  "chain": 2,
+  "first_offset": "0x051D2A3C",
+  "last_offset": "0x051D8F84",
+  "frames": 8,
+  "source_size": "160x360",
+  "bits_per_pixel": 4,
+  "compression": 4,
+  "gif_size": "160x360",
+  "gif_bytes": 6623
+ },
+ {
+  "file": "anim_0x01CAA164_935x407_24bpp_x24_outline_grid.gif",
+  "first_offset": "0x01CAA164",
+  "last_offset": "0x022C3A6C",
+  "frames": 24,
+  "source_size": "935x407 (кадры разного размера)",
+  "gif_bytes": 489326
+ },
+ {
+  "file": "anim_0x022EDE88_928x434_24bpp_x24_blue_glow.gif",
+  "first_offset": "0x022EDE88",
+  "last_offset": "0x0260D068",
+  "frames": 24,
+  "source_size": "928x434 (кадры разного размера)",
+  "gif_bytes": 345532
+ },
+ {
+  "file": "anim_0x033D3EEC_849x353_24bpp_x24_green_glow.gif",
+  "first_offset": "0x033D3EEC",
+  "last_offset": "0x03810A00",
+  "frames": 24,
+  "source_size": "849x353 (кадры разного размера)",
+  "gif_bytes": 309748
+ }
+]
