@@ -188,7 +188,7 @@ MCU **Infineon TRAVEO II CYT3DLABHBQ1AES** (суффикс `HB` — защита
 
 ## Благодарности
 
-Спасибо за интерес и помощь **@Wwass_im**, **@simba55s**, **@Andrey_Aris** и **@m_alexius**.
+Спасибо за интерес и помощь **@Wwass_im**, **@simba55s**, **@Andrey_Aris**, **@m_alexius** и **@dmkcv**.
 
 ## Дисклеймер
 
