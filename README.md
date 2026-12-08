@@ -40,10 +40,17 @@ Belgee X50+ (платформа SX11-A5) с целью её **локализац
 
 | | |
 |---|---|
-| **Склейка** | `out[2i] = (U18[i]&0x0F)<<4 \| (U17[i]&0x0F)`, `out[2i+1] = (U18[i]&0xF0) \| (U17[i]>>4)`; в одиночных чипах цепочек записей нет (0), в склейке — 3 |
+| **Склейка** | по тетрадам; в одиночных чипах цепочек записей нет (0), в склейке — 3 |
 | **Каталог** | 3 цепочки, 1105 записей: 901 RLA, 104 палитровых, 100 несжатых |
 | **Декодеры** | RLA (lossless, любое число каналов) — 901 из 901; векторные блоки — границы сверены |
 | **Графика** | сцены автомобиля, объекты помощника водителя, контрольные лампы, стрелки навигации, анимации |
+
+Формула склейки (для i-го байта каждого чипа):
+
+```
+out[2*i]     = (U18[i] & 0x0F) << 4 | (U17[i] & 0x0F)
+out[2*i + 1] = (U18[i] & 0xF0)      | (U17[i] >> 4)
+```
 
 Алгоритмы (формат записи, пакеты RLA, векторные команды, карта памяти) описаны в
 [docs/NOR_NIBBLE_MERGE_AND_CATALOG.md](docs/NOR_NIBBLE_MERGE_AND_CATALOG.md).
@@ -56,15 +63,15 @@ Belgee X50+ (платформа SX11-A5) с целью её **локализац
 
 | Частицы при загрузке | Автомобиль приближается | Автомобиль вращается |
 |:--:|:--:|:--:|
-| <img src="results/animations/anim_0x01B07324_1920x480_palette_x85_boot_particles.gif" width="300"> | <img src="results/animations/anim_0x026229D0_900x400_24bpp_x26.gif" width="300"> | <img src="results/animations/anim_0x02978C2C_820x480_24bpp_x75.gif" width="300"> |
+| <img src="results/animations/anim_0x01B07324_1920x480_palette_x85_boot_particles.gif" width="240"> | <img src="results/animations/anim_0x026229D0_900x400_24bpp_x26.gif" width="240"> | <img src="results/animations/anim_0x02978C2C_820x480_24bpp_x75.gif" width="240"> |
 
 | Красные полосы | Контур-сетка | Синее свечение | Зелёное свечение |
 |:--:|:--:|:--:|:--:|
-| <img src="results/animations/anim_0x0466C56C_940x480_24bpp_x24.gif" width="220"> | <img src="results/animations/anim_0x01CAA164_935x407_24bpp_x24_outline_grid.gif" width="220"> | <img src="results/animations/anim_0x022EDE88_928x434_24bpp_x24_blue_glow.gif" width="220"> | <img src="results/animations/anim_0x033D3EEC_849x353_24bpp_x24_green_glow.gif" width="220"> |
+| <img src="results/animations/anim_0x0466C56C_940x480_24bpp_x24.gif" width="170"> | <img src="results/animations/anim_0x01CAA164_935x407_24bpp_x24_outline_grid.gif" width="170"> | <img src="results/animations/anim_0x022EDE88_928x434_24bpp_x24_blue_glow.gif" width="170"> | <img src="results/animations/anim_0x033D3EEC_849x353_24bpp_x24_green_glow.gif" width="170"> |
 
 | Шевроны | Разметка (63 кадра) | Изгиб разметки | Разметка | Разметка |
 |:--:|:--:|:--:|:--:|:--:|
-| <img src="results/animations/anim_0x04D1AC28_94x58_16bpp_x8.gif" height="120"> | <img src="results/animations/anim_0x04DC8738_248x230_4bpp_x63.gif" height="180"> | <img src="results/animations/anim_0x04DBD760_220x360_4bpp_x8.gif" height="180"> | <img src="results/animations/anim_0x04DB811C_81x360_4bpp_x8.gif" height="180"> | <img src="results/animations/anim_0x051D2A3C_160x360_4bpp_x8.gif" height="180"> |
+| <img src="results/animations/anim_0x04D1AC28_94x58_16bpp_x8.gif" height="70"> | <img src="results/animations/anim_0x04DC8738_248x230_4bpp_x63.gif" height="140"> | <img src="results/animations/anim_0x04DBD760_220x360_4bpp_x8.gif" height="140"> | <img src="results/animations/anim_0x04DB811C_81x360_4bpp_x8.gif" height="140"> | <img src="results/animations/anim_0x051D2A3C_160x360_4bpp_x8.gif" height="140"> |
 
 Частицы загрузки (палитровая серия) получены внешним декодером: свой декодер палитровых записей пока не готов.
 Наборы состояний автомобиля (двери, капот, багажник; день/ночь) — не анимация, они в
@@ -88,13 +95,13 @@ Belgee X50+ (платформа SX11-A5) с целью её **локализац
 
 | Сцены 1920×480 | Объекты помощника водителя (пешеходы, транспорт) |
 |:--:|:--:|
-| <img src="results/gallery/gallery_large_01.jpg" width="440"> | <img src="results/gallery/gallery_small_02.jpg" width="300"> |
+| <img src="results/gallery/gallery_large_01.jpg" width="400"> | <img src="results/gallery/gallery_small_02.jpg" width="260"> |
 
 Остальные листы: [`results/gallery/`](results/gallery/). Выборка записей и контуров:
 
 | Иконки и спрайты | Векторные контуры (блок 5) |
 |:--:|:--:|
-| <img src="results/catalog_small_resources_sample.png" width="440"> | <img src="results/catalog_vector_contours_block05_sample.png" width="300"> |
+| <img src="results/catalog_small_resources_sample.png" width="400"> | <img src="results/catalog_vector_contours_block05_sample.png" width="260"> |
 
 ## Статус
 
@@ -146,7 +153,7 @@ MCU **Infineon TRAVEO II CYT3DLABHBQ1AES** (суффикс `HB` — защита
 
 | Плата | С подписями чипов | Обратная сторона |
 |:--:|:--:|:--:|
-| <img src="photos/dashboard-disassembled.jpg" width="300"> | <img src="photos/dashboard-disassembled-chips.jpg" width="300"> | <img src="photos/dashboard-backside.jpg" width="220"> |
+| <img src="photos/dashboard-disassembled.jpg" width="240"> | <img src="photos/dashboard-disassembled-chips.jpg" width="240"> | <img src="photos/dashboard-backside.jpg" width="180"> |
 
 ## Дампы
 
