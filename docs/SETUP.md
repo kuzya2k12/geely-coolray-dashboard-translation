@@ -10,7 +10,7 @@ pip install -r requirements.txt      # numpy + pillow
 ```
 
 Python 3.9+. Ядро `geely_cluster/` (склейка NOR, каталог, RLA, контуры, RLAD, RLC) — на стандартной библиотеке;
-`numpy` и `Pillow` нужны только инструментам в `tools/` (PNG, GIF, быстрый поиск).
+`numpy` и `Pillow` нужны инструментам в `tools/` (PNG, GIF, быстрый поиск), а `numpy` — ещё и RLA-кодеру (`rla_encoder.py`) и тестам кодера.
 
 ## 2. Проверка без дампов
 
