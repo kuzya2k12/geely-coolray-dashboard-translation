@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SX11-A5 · Стенд интерфейса</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09141f;color:#edf6fc;font:15px/1.5 system-ui}main{width:min(94%,1280px);margin:30px auto}small{color:#6fe4cb;font-weight:700;letter-spacing:.12em}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(24px,4vw,38px);letter-spacing:-.035em}h2{font-size:21px}section{margin:18px 0;border:1px solid #2c445b;border-radius:18px;background:#112234;padding:20px}p,label{color:#b3cbe0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;margin:12px 0}
+input,select,button{width:100%;font:inherit;min-height:36px;padding:6px;border:1px solid #44617c;color:#f1f7ff;background:#0b1929;border-radius:7px;accent-color:#71e0c8;margin-top:4px}input[type=checkbox]{width:auto;min-height:0}button{cursor:pointer;width:auto;padding:6px 14px}button:hover{border-color:#87e5dd}
+#cluster{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6%;align-items:center;text-align:center;aspect-ratio:4;background:radial-gradient(ellipse at top,#263e58,#050d17);border-radius:14px;color:#fff;padding:4%;font-variant-numeric:tabular-nums;font-size:clamp(11px,1.7vw,23px)}
+#cluster.day{background:linear-gradient(#f2f7ff,#d8e6f2);color:#152a43}#cluster strong{display:block;line-height:1.1;font-size:clamp(44px,8vw,110px);font-weight:500}
+#cluster b{font-size:1.8em}#cluster.alt{grid-template-columns:1fr 1.3fr 1fr}#cluster.alt div:first-child{order:2}#cluster.alt div:last-child{order:3}
+.track{border-radius:8px;height:14px;background:#7791a658;overflow:hidden}.track i{display:block;height:100%;background:#62ddc6}
+#bar{height:clamp(6px,1.4vw,18px)}.good{color:#75e8cf}.bad{color:#ffab91}.bad i{background:#ff805d}
+#layers{overflow:auto}table{width:100%;border-collapse:collapse}td,th{font-size:14px;text-align:left;padding:5px}td input,td select{min-width:74px}th{color:#a8c6db;font-weight:500}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}figure{margin:0;text-align:center}figcaption{margin-bottom:10px}.samples{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;min-height:164px;padding:12px;background:#06101b;border-radius:10px}.light{background:#e0e8ec;margin-top:6px}.samples img{image-rendering:pixelated}.samples .zoom{max-width:100%;object-fit:contain}output{float:right}a{color:#73e3d9}
+@media(max-width:620px){section{padding:12px}.pair{grid-template-columns:1fr}#cluster{aspect-ratio:3;gap:3%}}
+</style>
+<main><small>MODIFICATION　 /　 SX11-A5</small><h1>Стенд интерфейса приборной панели</h1>
+<p>Локальная модель. Все показания условные. ГУ и приборка не подключены.</p>
+<div id="cluster"><div><strong>86</strong><span id="unit"></span></div><div><b id="gearView"></b><div id="bar" class="track"><i></i></div></div><div><span id="trip"></span><br><b id="distance"></b></div></div>
+<section><h2>01　Настройки ГУ</h2><div class="grid">
+<label>Язык<select id="lang"><option>Русский</option><option>English</option><option>中文</option></select></label>
+<label>Освещение<select id="mode"><option>Ночь</option><option>День</option></select></label>
+<label>Макет темы<select id="theme"><option>01 · Скорость слева</option><option>02 · Скорость в центре</option></select></label>
+<label>Цвет полосы<select id="color"><option value="#59dfcc">Бирюзовый</option><option value="#468ded">Синий</option><option value="#ef9832">Янтарный</option></select></label>
+<label>Яркость <output id="level"></output><input id="bright" type="range" min="10" max="100" value="100"></label>
+<label>Обороты <output id="value"></output><input id="rpm" type="range" max="8000" step="50" value="3200"></label>
+<label>Передача МКПП<select id="gear"><option>Нет данных</option><option>N</option><option>R</option><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+<label><input type="checkbox" id="show" checked> Показывать передачу</label></div>
+<p>Номера макетов условные. Браузерный шрифт нужен для оценки компоновки. <a href="../FLASH/graphics/output/panel.html">Проверка перевода исходными глифами</a></p></section>
+<section><h2>02　Бюджет памяти</h2>
+<p>VRAM · 2 МиБ. Все слои таблицы считаются активными одновременно. Стоимость в байтах включает выравнивание каждой строки.</p>
+<div id="layers"><table><thead><tr><th>Ширина</th><th>Высота</th><th>Формат</th><th>Копии</th><th>Шаг, Б</th><th>Всего, Б</th><th></th></tr></thead><tbody id="body"></tbody></table></div>
+<button id="add">+ Слой</button> <button id="reset">Исходный пример</button>
+<div class="grid">
+<label>Выравнивание, Б<select id="align"><option>1</option><option>4</option><option>16</option><option selected>32</option><option>64</option><option>256</option></select></label>
+<label>Прочая VRAM, Б<input id="reserve" type="number" min="0" value="0"></label>
+<label>Занято в SRAM, Б<input id="sram" type="number" min="0" value="0"></label>
+<label>Размер BIN, Б<input id="flash" type="number" min="0" value="4259840"></label></div>
+<div id="budget"></div><div class="track" id="meter"><i></i></div><div id="remaining"></div>
+<p>Резервы приложения неизвестны. Ноль — только начальное значение расчёта. Совпадение размера BIN не проверяет содержимое.</p></section>
+<section><h2>03　Дорожные знаки</h2>
+<div class="grid"><label>Номер в каталоге MCU<select id="slot"></select></label><label>Локальный вариант PNG<input type="file" accept="image/png" id="candidate"></label></div>
+<p id="status"></p><div class="pair" id="signs"></div><p>Исходный размер и увеличение до 3× на двух фонах. Совпадение габаритов не подтверждает назначение. Файл остаётся в браузере.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString("ru-RU");
+function draw(){
+ const [unit,title,distance]=[['км/ч','Пробег за поездку','128,4 км'],['km/h','Trip','128.4 km'],['公里/小时','小计里程','128.4 公里']][$('lang').selectedIndex];
+ $('unit').textContent=unit;$('trip').textContent=title;$('distance').textContent=distance;
+ $('cluster').classList.toggle('day',!!$('mode').selectedIndex);
+ $('cluster').classList.toggle('alt',!!$('theme').selectedIndex);
+ $('cluster').style.filter='brightness('+$('bright').value+'%)';
+ $('gearView').textContent=$('show').checked?($('gear').selectedIndex?$('gear').value:'—'):'';
+ $('level').value=$('bright').value+'%';$('value').value=$('rpm').value;
+ $('bar').firstChild.style.width=(+$('rpm').value/80)+'%';
+ $('bar').firstChild.style.background=$('color').value;
+}
+function layer(w,h,format,copies){
+ const row=$('body').insertRow();
+ for(const v of [w,h,format,copies]){
+  const cell=row.insertCell(), node=document.createElement(typeof v==='number'?'input':'select');
+  if(node.tagName==='INPUT'){node.type='number';node.min=1;node.max=cell.cellIndex===3?16:8192}
+  else for(const [s,b] of [['A4',4],['A8',8],['RGB565',16],['RGB888',24],['RGBA8888',32]])node.add(new Option(s,b));
+  node.value=v;cell.append(node)
+ }
+ row.insertCell();row.insertCell();
+ const del=document.createElement('button');del.textContent='×';del.title='Убрать слой';del.onclick=()=>{row.remove();calc()};row.insertCell().append(del);calc()
+}
+function calc(){
+ const align=+$('align').value;let total=+$('reserve').value;
+ let valid=Array.from(document.querySelectorAll('input[type=number]')).every(i=>i.value!==''&&i.checkValidity()&&Number.isSafeInteger(+i.value));
+ for(const row of $('body').rows){
+  const [w,h,b,n]=Array.from(row.querySelectorAll('input,select'),i=>+i.value);
+  const pitch=Math.ceil(w*b/(8*align))*align, size=pitch*h*n;
+  row.cells[4].textContent=valid?fmt(pitch):'—';row.cells[5].textContent=valid?fmt(size):'—';total+=size
+ }
+ const delta=2097152-total, ram=393216-2048-Number($('sram').value);
+ for(const el of [$('meter'),$('budget')])el.className=(el.id==='meter'?'track ':'')+(valid&&delta>=0?'good':'bad');
+ $('budget').textContent=valid?'VRAM · '+fmt(total)+' Б · '+(delta<0?'превышение ':'остаток ')+fmt(Math.abs(delta))+' Б':'Проверьте целые неотрицательные значения и размеры слоёв';
+ $('meter').firstChild.style.width=valid?Math.min(100,100*total/2097152)+'%':'0%';
+ $('remaining').textContent=valid?'SRAM · '+(ram<0?'превышение ':'остаток ')+fmt(Math.abs(ram))+' Б с резервом 2048 Б. Code Flash · '+(+$('flash').value===4259840?'длина совпадает':'длина отличается от оригинала'):'';
+ $('remaining').className=ram<0||+$('flash').value!==4259840?'bad':''
+}
+function reset(){
+ $('body').replaceChildren();$('align').value=32;$('reserve').value=0;$('sram').value=0;$('flash').value=4259840;
+ layer(1920,480,'16',1);layer(268,6,'4',1)
+}
+$('add').onclick=()=>layer(55,27,'4',1);$('reset').onclick=reset;
+for(let i=1200;i<=1213;i++)$('slot').add(new Option('№ '+i+' · '+(i===1203?'64×64':'56×56'),i));
+let local='',generation=0;
+async function signs(){
+ const gen=++generation,slot=$('slot').value,files=['../FLASH/graphics/output/internal/'+slot+'.png',local];
+ $('signs').replaceChildren();$('status').textContent='';const dims=[];
+ for(const [i,url] of files.entries()){
+  const fig=document.createElement('figure'),cap=document.createElement('figcaption');fig.append(cap);$('signs').append(fig);
+  cap.textContent=i?'Вариант':'Оригинал';
+  if(!url){cap.textContent='Выберите PNG для сравнения';continue}
+  const img=new Image();img.src=url;
+  try{await img.decode()}catch{if(gen!==generation)return;cap.textContent=i?'PNG не читается':'Сначала соберите ресурсы через audit.py';continue}
+  if(gen!==generation)return;
+  const w=img.naturalWidth,h=img.naturalHeight;dims[i]=w+'×'+h;cap.textContent+=' · '+dims[i];
+  if(w>256||h>256){cap.textContent+=' · нужен размер до 256 px';continue}
+  for(const bg of ['',' light']){
+   const box=document.createElement('div');box.className='samples'+bg;
+   const big=img.cloneNode();big.className='zoom';big.width=w*3;
+   box.append(img.cloneNode(),big);fig.append(box)
+  }
+ }
+ if(dims[0]&&dims[1]){$('status').textContent=dims[0]===dims[1]?'Габариты совпадают':'Размеры различаются';$('status').className=dims[0]===dims[1]?'good':'bad'}
+}
+$('candidate').onchange=()=>{if(local)URL.revokeObjectURL(local);local=$('candidate').files[0]?URL.createObjectURL($('candidate').files[0]):'';signs()};
+$('slot').onchange=signs;document.oninput=()=>{draw();calc()};draw();reset();signs();
+</script></html>
