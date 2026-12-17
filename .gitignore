@@ -25,3 +25,32 @@ venv/
 
 # Локальные материалы сообщества — не публикуются
 not_official/
+
+international_dumps/
+FLASH/python/bridge/dex/
+FLASH/python/bridge/libs/*.jar
+FLASH/python/bridge/classes/
+/FLASH/python/
+/FLASH/results/
+/NOR/results/
+/FLASH/reports/*.json
+*.hex
+*.srec
+*.elf
+*.zip
+*.7z
+*.dll
+*.img
+*.dump
+*.rar
+*.pem
+*.key
+*.rcc
+*.qmlc
+FLASH/reference/
+*.apk
+*.properties
+*.jar
+*.dex
+*.log
+ipk-hal-*.txt
