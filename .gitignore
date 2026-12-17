@@ -1,0 +1,39 @@
+# Дампы прошивки — НЕ публиковать (авторское право производителя + возможные приватные данные)
+*.bin
+Coolray_*.bin
+*_Dash_*.bin
+
+# SDK, документация и инструменты производителей — НЕ публиковать (авторское право / EULA)
+*.pdf
+*.exe
+*.a
+infineon-gfx/
+rlad-ex/
+reference/*.h
+
+# Результаты экспериментов
+output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ОС / редакторы
+.DS_Store
+
+# Локальные материалы сообщества — не публикуются
+not_official/
+
+international_dumps/
+FLASH/python/bridge/dex/
+FLASH/python/bridge/libs/*.jar
+FLASH/python/bridge/classes/
+!FLASH/python/agent/ipk_ram_dumper.bin
+FLASH/reference/
+*.properties
+*.jar
+*.dex
+*.log
+ipk-hal-*.txt

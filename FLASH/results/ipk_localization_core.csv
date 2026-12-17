@@ -1,0 +1,136 @@
+﻿ordinal,zh_core_1,zh_core_2,en_core,en_has_no_translation,en_empty,zh1_pointer,zh2_pointer,en_pointer
+0,小计里程,小计里程,Trip,,,0x103a426c,0x103a4d34,0x103a5824
+1,瞬时油耗,瞬时油耗,IFC,,,0x103a4278,0x103a4d40,0x103a5830
+2,平均油耗,平均油耗,AVC,,,0x103a4284,0x103a4d4c,0x103a5838
+3,平均车速,平均车速,AVS,,,0x103a4290,0x103a4d58,0x103a5840
+4,总里程,总里程,ODO,,,0x103a429c,0x103a4d64,0x103a5848
+5,累计油耗,累计油耗,The cumulative oil consumption,,,0x103a42a4,0x103a4d6c,0x103a5850
+6,续航里程,续航里程,Range,,,0x103a42b0,0x103a4d78,0x103a5890
+7,行车电脑1,行车电脑1,Trip Computer 1,,,0x103a42bc,0x103a4d84,0x103a589c
+8,行车电脑2,行车电脑2,Trip Computer 2,,,0x103a42c8,0x103a4d90,0x103a58bc
+9,轮胎信息,轮胎信息,Tyre Info,,,0x103a42d4,0x103a4d9c,0x103a58dc
+10,启停信息,启停信息,StartStop Info,,,0x103a42e0,0x103a4da8,0x103a58f0
+11,SCR状态,SCR状态,SCR Status,,,0x103a42ec,0x103a4db4,0x103a5910
+12,DPF状态,DPF状态,DPF Status,,,0x103a42f8,0x103a4dc0,0x103a5928
+13,长按 OK 键可复位,长按 OK 键复位,Hold OK to Reset,,,0x103a4304,0x103a4dcc,0x103a5940
+14,启停系统正常,启停系统正常,Auto StartStop System Normal,,,0x103a431c,0x103a4de0,0x103a5964
+15,空调优先,空调优先,Air Conditioning Priority,,,0x103a432c,0x103a4df0,0x103a59a0
+16,制动不足,制动不足,Insufficient Braking,,,0x103a4338,0x103a4dfc,0x103a59d4
+17,启停功能关闭,启停功能关闭,Auto StartStop Off,,,0x103a4344,0x103a4e08,0x103a5a00
+18,整车充电优先,整车充电优先,Overall Vehicle Charging Priority,,,0x103a4354,0x103a4e18,0x103a5a28
+19,发动机需维持正常工作,发动机需维持正常工作,Maintain Normal Engine Operation,,,0x103a4364,0x103a4e28,0x103a5a6c
+20,自动泊车禁止,自动泊车禁止,Automatic Parking Inhibited,,,0x103a437c,0x103a4e40,0x103a5ab0
+21,自适应巡航禁止,自适应巡航禁止,Adaptive Cruise Inhibited,,,0x103a438c,0x103a4e50,0x103a5ae8
+22,变速箱禁止,变速箱禁止,Transmission Inhibited,,,0x103a439c,0x103a4e60,0x103a5b1c
+23,启动机保护,启动机保护,Starter Protection,,,0x103a43a8,0x103a4e6c,0x103a5b4c
+24,发动机舱盖打开,发动机舱盖打开,Bonnet Ajar,,,0x103a43b4,0x103a4e78,0x103a5b74
+25,驾驶室门打开,驾驶室门打开,Driver Door Ajar,,,0x103a43c4,0x103a4e88,0x103a5b8c
+26,方向盘转角过大,方向盘转角过大,Steering Wheel Angle is too Large,,,0x103a43d4,0x103a4e98,0x103a5bb0
+27,启停功能故障,启停功能故障,Start-stop System Fault,,,0x103a43e4,0x103a4ea8,0x103a5bf4
+28,请手动重启,请手动重启,Please Restart Manually,,,0x103a43f4,0x103a4eb8,0x103a5c24
+29,驾驶员安全带未系,驾驶员安全带未系,Driver's seat belt unfastened,,,0x103a4400,0x103a4ec4,0x103a5c54
+30,设置,设置,Setting menu,,,0x103a4414,0x103a4ed8,0x103a5c90
+31,主题设置,主题设置,Theme Settings,,,0x103a441c,0x103a4ee0,0x103a5cac
+32,语言设置,语言设置,Language Settings,,,0x103a4428,0x103a4eec,0x103a5ccc
+33,保养里程,保养里程,Maintenance Settings,,,0x103a4434,0x103a4ef8,0x103a5cf0
+34,超速报警,超速报警,Overspeed Settings,,,0x103a4440,0x103a4f04,0x103a5d1c
+35,单位设置,单位设置,Unit Settings,,,0x103a444c,0x103a4f10,0x103a5d44
+36,主题设置,主题设置,Theme Settings,,,0x103a4458,0x103a4f1c,0x103a5d60
+37,恢复出厂,恢复出厂,Factory Reset,,,0x103a4464,0x103a4f28,0x103a5d80
+38,时间设置,时间设置,Time settings,,,0x103a4470,0x103a4f34,0x103a5d9c
+39,日期设置,日期设置,Date settings,,,0x103a447c,0x103a4f40,0x103a5db8
+40,自适应,自适应,自适应,yes,,0x103a4488,0x103a4f4c,0x103a5dd4
+41,,赛博探索,,,yes,0x103a89fc,0x103a4f54,0x103a8a04
+42,,惬意生活,,,yes,0x103a89fe,0x103a4f60,0x103a8a06
+43,中文,中文,中文,yes,,0x103a4490,0x103a4f6c,0x103a5ddc
+44,English,English,English,,,0x103a4498,0x103a4f74,0x103a5de4
+45,阿拉伯文,阿拉伯文,阿拉伯文,yes,,0x103a44a8,0x103a4f84,0x103a5df4
+46,保养重置,保养重置,Maintenance Reset,,,0x103a44b4,0x103a4f90,0x103a5e00
+47,保养间隔设置,保养间隔设置,Maint Interval Settings,,,0x103a44c0,0x103a4f9c,0x103a5e24
+48,开启,开启,ON,,,0x103a44d0,0x103a4fac,0x103a5e54
+49,关闭,关闭,OFF,,,0x103a44d8,0x103a4fb4,0x103a5e5c
+50,温度,温度,Temperature,,,0x103a44e0,0x103a4fbc,0x103a5e64
+51,里程,里程,Mileage,,,0x103a44e8,0x103a4fc4,0x103a5e7c
+52,油耗,油耗,Fuel Consumption,,,0x103a44f0,0x103a4fcc,0x103a5e8c
+53,压力,压力,Pressure,,,0x103a44f8,0x103a4fd4,0x103a5eb0
+54,自适应,自适应,自适应,yes,,0x103a4500,0x103a4fdc,0x103a5ec4
+55,,赛博探索,,,yes,0x103a8a00,0x103a4fe4,0x103a8a08
+56,,惬意生活,,,yes,0x103a8a02,0x103a4ff0,0x103a8a0a
+57,确定恢复设置?,确定恢复设置?,"Are you sure you want to
+restore to factory settings?",,,0x103a4508,0x103a4ffc,0x103a5ecc
+58,确定,确定,Confirm,,,0x103a4518,0x103a500c,0x103a5f38
+59,取消,取消,Cancel,,,0x103a4520,0x103a5014,0x103a5f48
+60,版本信息,版本信息,Version Info,,,0x103a4528,0x103a501c,0x103a5f58
+61,硬件,硬件,HW:,,,0x103a4534,0x103a5028,0x103a5f74
+62,软件,软件,SW:,,,0x103a453c,0x103a5030,0x103a5f7c
+63,超速报警设置,超速报警设置,Overspeed Settings,,,0x103a4544,0x103a5038,0x103a5f84
+64,年,年,year,,,0x103a4554,0x103a5048,0x103a5fac
+65,月,月,month,,,0x103a4558,0x103a504c,0x103a5fb8
+66,日,日,day,,,0x103a455c,0x103a5050,0x103a5fc4
+67,°C,°C,°C,,,0x103a4560,0x103a5054,0x103a5fcc
+68,°F,°F,°F,,,0x103a4568,0x103a505c,0x103a5fd4
+69,km,km,km,,,0x103a4570,0x103a5064,0x103a5fdc
+70,Mi,Mi,Mi,,,0x103a4578,0x103a506c,0x103a5fe4
+71,L/100km,L/100km,L/100km,,,0x103a4580,0x103a5074,0x103a5fec
+72,km/L,km/L,km/L,,,0x103a4590,0x103a5084,0x103a5ffc
+73,MPG(US),MPG(US),MPG(US),,,0x103a459c,0x103a5090,0x103a6008
+74,MPG(UK),MPG(UK),MPG(UK),,,0x103a45ac,0x103a50a0,0x103a6018
+75,kPa,kPa,kPa,,,0x103a45bc,0x103a50b0,0x103a6028
+76,bar,bar,bar,,,0x103a45c4,0x103a50b8,0x103a6030
+77,psi,psi,psi,,,0x103a45cc,0x103a50c0,0x103a6038
+78,保养间隔设置,保养间隔设置,Maint Interval Set,,,0x103a45d4,0x103a50c8,0x103a6040
+79,短按“左/右”键切换,短按“左/右”键切换,短按“左/右”键切换,yes,,0x103a45e4,0x103a50d8,0x103a6068
+80,语言设置,语言设置,Language Set,,,0x103a45fc,0x103a50f0,0x103a6080
+81,保养里程,保养里程,Maintenance Set,,,0x103a4608,0x103a50fc,0x103a609c
+82,超速报警,超速报警,Overspeed Set,,,0x103a4614,0x103a5108,0x103a60bc
+83,单位设置,单位设置,Unit Set,,,0x103a4620,0x103a5114,0x103a60d8
+84,主题设置,主题设置,Theme Settings,,,0x103a462c,0x103a5120,0x103a60ec
+85,时间设置,时间设置,Time Set,,,0x103a4638,0x103a512c,0x103a610c
+86,日期设置,日期设置,Date Set,,,0x103a4644,0x103a5138,0x103a6120
+87,恢复出厂,恢复出厂,Factory Reset,,,0x103a4650,0x103a5144,0x103a6134
+88,保养重置,保养重置,Maintenance Reset,,,0x103a465c,0x103a5150,0x103a6150
+89,保养间隔设置,保养间隔设置,Maint Interval Set,,,0x103a4668,0x103a515c,0x103a6174
+90,温度,温度,Temperature,,,0x103a4678,0x103a516c,0x103a619c
+91,里程,里程,Mileage,,,0x103a4680,0x103a5174,0x103a61b4
+92,油耗,油耗,Fuel Consumption,,,0x103a4688,0x103a517c,0x103a61c4
+93,压力,压力,Pressure,,,0x103a4690,0x103a5184,0x103a61e8
+94,车辆状态正常,无提示信息,No prompt information available,,,0x103a4698,0x103a518c,0x103a61fc
+95,请按,请按,Press,,,0x103a46a8,0x103a5198,0x103a623c
+96,调节,调节,adjustment,,,0x103a46b0,0x103a51a0,0x103a6248
+97,调节完成后按 OK 确认,调节完成后按 OK 确认,Press OK to confirm after adjustment,,,0x103a46b8,0x103a51a8,0x103a6260
+98,尿素液位低,尿素液位低,Low Urea Level,,,0x103a46d4,0x103a51c4,0x103a62ac
+99,尿素液位低,尿素液位低,"Low Urea Level,Vehicle Can",,,0x103a46e0,0x103a51d0,0x103a62cc
+100,可续航,可续航,Cruise Less Than,,,0x103a46ec,0x103a51dc,0x103a6304
+101,请添加尿素,请添加尿素,Please Add Urea,,,0x103a46f4,0x103a51e4,0x103a6328
+102,车辆将无法起动,车辆将无法起动,Vehicle Can Not Start,,,0x103a4700,0x103a51f0,0x103a6348
+103,后,后,after,,,0x103a4710,0x103a5200,0x103a6374
+104,尿素不合格,尿素不合格,Urea Is Unqualified,,,0x103a4714,0x103a5204,0x103a6380
+105,请尽快更换合格尿素,请尽快更换合格尿素,Please Replace With,,,0x103a4720,0x103a5210,0x103a63a8
+106,请尽快更换合格尿素,请尽快更换合格尿素,Qualified Urea,,,0x103a4734,0x103a5224,0x103a63d0
+107,行驶,行驶,start,,,0x103a4748,0x103a5238,0x103a63f0
+108,尿素消耗异常,尿素消耗异常,Urea Consumption Abnormal,,,0x103a4750,0x103a5240,0x103a63fc
+109,请尽快检查维修,请尽快检查维修,Please Check And,,,0x103a4760,0x103a5250,0x103a6430
+110,请尽快检查维修,请尽快检查维修,Maintain Now,,,0x103a4770,0x103a5260,0x103a6454
+111,尿素供给中断,尿素供给中断,The Urea Supply Interrupt,,,0x103a4780,0x103a5270,0x103a6470
+112,Nox排放过高,Nox排放过高,Nox Discharge High,,,0x103a4790,0x103a5280,0x103a64a4
+113,请尽快维修,请尽快维修,Please Maintain Now,,,0x103a47a0,0x103a5290,0x103a64cc
+114,尿素液位正常,尿素液位正常,Urea Level Normal,,,0x103a47ac,0x103a529c,0x103a64f4
+115,公里,公里,km,,,0x103a47bc,0x103a52ac,0x103a6518
+116,碳载量,碳载量,DPF Carbon,,,0x103a47c4,0x103a52b4,0x103a6520
+117,DPF碳载量偏高，可选择,DPF碳载量偏高，可选择,"DPF overload,",,,0x103a47cc,0x103a52bc,0x103a6538
+118,驻车按住DPF键直至再生,驻车按住DPF键直至再生,park and hold the,,,0x103a47e8,0x103a52d8,0x103a6554
+119,驻车按住DPF键直至再生,驻车按住DPF键直至再生,DPF button to regenerate,,,0x103a4804,0x103a52f4,0x103a6578
+120,请提高车速以再生,请提高车速以再生,Please increase the,,,0x103a4820,0x103a5310,0x103a65ac
+121,请提高车速以再生,请提高车速以再生,speed to regenerate,,,0x103a4834,0x103a5324,0x103a65d4
+122,请在安全区域停靠,请在安全区域停靠,Please park in a safe area,,,0x103a4848,0x103a5338,0x103a65fc
+123,按住DPF键直至再生,按住DPF键直至再生,hold the DPF button,,,0x103a485c,0x103a534c,0x103a6634
+124,按住DPF键直至再生,按住DPF键直至再生,to regenerate,,,0x103a4874,0x103a5364,0x103a665c
+125,请立即在安全区域停靠,请立即在安全区域停靠,Please park in a safe,,,0x103a488c,0x103a537c,0x103a6678
+126,请立即在安全区域停靠,请立即在安全区域停靠,area immediately,,,0x103a48a4,0x103a5394,0x103a66a4
+127,DPF超过限值,DPF超过限值,DPF over limit,,,0x103a48bc,0x103a53ac,0x103a66c8
+128,请立即更换DPF,请立即更换DPF,please replace now,,,0x103a48cc,0x103a53bc,0x103a66e8
+129,DPF正在再生,DPF正在再生,DPF is being regenerated,,,0x103a48e0,0x103a53d0,0x103a6710
+130,DPF已再生,DPF已再生,DPF has been regenerated,,,0x103a48f0,0x103a53e0,0x103a6744
+131,DPF再生被中断,DPF再生被中断,"DPF regeneration 
+
+has been stopped",,,0x103a4900,0x103a53f0,0x103a6778

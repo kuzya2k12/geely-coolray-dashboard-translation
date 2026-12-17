@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SX11-A5 · Проверка локализации</title>
+<style>
+*{box-sizing:border-box}body{background:#09121c;color:#edf5ff;font:15px/1.45 system-ui,sans-serif;margin:0;padding:2.5vw}main{max-width:1450px;margin:auto}
+header,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,38px);letter-spacing:-.04em}h2{font-size:20px}small,.eyebrow{color:#7fe4d3;font-size:12px;font-weight:700;letter-spacing:.09em}
+p,label,summary{color:#afc4db}section,details{border:1px solid #2c4056;border-radius:15px;padding:18px;background:#101e2f;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;align-items:end;margin:12px 0}
+input,select,textarea,button{background:#0a1726;border:1px solid #405975;color:#eff6ff;padding:9px;border-radius:7px;font:inherit;min-width:0}
+input,select,textarea{width:100%;display:block;margin-top:5px;accent-color:#66decb}input[type=color]{height:39px;padding:4px}input[type=range]{padding:0;height:34px}
+button,summary{cursor:pointer}button:hover{border-color:#6ee3d4}.primary{background:#79e3d0;color:#09202b;font-weight:650}
+svg{display:block;width:100%}#screen{background:linear-gradient(#142c43,#0a1625);border:1px solid #344963;border-radius:15px;margin-top:16px}
+#fit{font-weight:650;font-size:17px}#note{white-space:pre-wrap;overflow-wrap:anywhere}.ok{color:#78ead2}.bad{color:#ff987f}.warn{color:#f1c578}
+#compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.stage{background:#071421;border-radius:9px;padding:12px;min-width:0}.stage svg{height:clamp(130px,15vw,240px)}
+#source{white-space:pre-wrap;overflow-wrap:anywhere;color:#d6e9fc}output{float:right;color:white}#measure{position:absolute;top:0;left:-20000px;visibility:hidden;width:1px;height:1px}
+input[type=checkbox]{width:auto;display:inline}.grow{flex:1;min-width:170px}#stats{margin:10px 0}#details{margin:8px 0}textarea{resize:vertical;min-height:70px}
+@media(max-width:700px){#compare{grid-template-columns:1fr}section{padding:12px}.grid{grid-template-columns:1fr 1fr}.flex button{font-size:13px}}
+</style>
+<main>
+<header><div><small>SX11-A5　 /　 CODE FLASH</small><h1>Проверка локализации</h1></div><span class="eyebrow">1920 × 480　 /　 ОФЛАЙН</span></header>
+<svg id="screen" viewBox="0 0 1920 480" aria-label="Цифровая скорость и горизонтальный тахометр"></svg>
+<div class="grid">
+<label>Скорость <output id="km"></output><input type="range" id="speed" max="240" value="86"></label>
+<label>Обороты <output id="rev"></output><input type="range" id="rpm" max="8000" step="50" value="3150"></label>
+<label>Текст<input id="ink" type="color" value="#f0f7ff"></label>
+<label>Акцент<input id="accent" type="color" value="#59e2cd"></label>
+</div>
+<p>Схема для проверки графики. Слева — скорость, справа — полоса оборотов. Показания и пределы демонстрационные.</p>
+<section>
+<div class="flex"><h2>Сравнение с исходной маской</h2><span id="count" class="eyebrow"></span></div>
+<div class="grid">
+<label>Источник<select id="group"><option value="">Все записи</option><option value="MCU">MCU · 191</option><option value="NOR">NOR · 1105</option><option value="mask">Маски A4 и A8</option><option value="labels">Подписи и кнопки</option><option>ZH1</option><option>ZH2</option><option>EN</option><option>ZH3</option><option value="edit">С черновиком</option><option value="issue">Требуют проверки</option></select></label>
+<label>Поиск<input id="search" type="search" placeholder="Номер, текст, размер"></label>
+</div>
+<div class="flex"><button id="prev" aria-label="Предыдущая запись">←</button><select class="grow" id="pick" aria-label="Выбор записи"></select><button id="next" aria-label="Следующая запись">→</button></div>
+<div id="work">
+<p id="details"></p><div id="source"></div>
+<div id="compare">
+<div class="stage"><small>ОРИГИНАЛ</small><svg id="before"></svg></div>
+<div class="stage"><small>ПЕРЕВОД</small><svg id="after"></svg></div>
+</div>
+<div id="fit"></div><p id="note"></p>
+<div class="grid">
+<label>Шрифт<select id="font"><option value="0">Набор 1</option><option value="1">Набор 2</option></select></label>
+<label>Прописная, px<input id="cap" type="number" min="1" max="480" value="16"></label>
+<label>Сдвиг X, px<input id="dx" type="number" min="-4096" max="4096" value="0"></label>
+<label>Сдвиг Y, px<input id="dy" type="number" min="-4096" max="4096" value="0"></label>
+</div>
+<div id="bounds" class="grid">
+<label>Эталонная область<select id="bind"><option value="">Размер вручную</option></select></label>
+<label>Ширина, px<input type="number" id="width" min="1" max="4096" placeholder="Неизвестна"></label>
+<label>Высота, px<input type="number" id="height" min="1" max="4096" placeholder="Неизвестна"></label>
+</div>
+<label>Перевод · перенос строки клавишей Enter<textarea rows="2" maxlength="1000" id="translation" placeholder="Введите свой вариант"></textarea></label>
+<div class="flex"><label><input type="checkbox" id="nfd"> Разложить акценты (NFD)</label>
+<button id="reset">Сбросить запись</button><button id="shrink">Уменьшить до рамки</button><button id="problem" class="primary">Следующая проблема →</button></div>
+</div></section>
+<section><h2>Проверка всего каталога</h2>
+<p id="stats"></p>
+<div class="flex"><button id="batch">Пересчитать все</button><button id="export">Скачать отчёт CSV</button><button id="backup">Сохранить черновики JSON</button><button id="restore">Загрузить JSON</button><input hidden style="display:none" id="file" type="file" accept=".json"></div>
+<p id="storage">Правки сохраняются в браузере. Для переноса на другой компьютер используйте JSON.</p></section>
+<details><summary>Как читать результаты</summary>
+<p>Рамка — прямоугольник ресурса, а не силуэт букв. Обе стороны показаны в одном масштабе. Оранжевым выделена вышедшая за рамку часть контура. Проверяются границы рисунка и ширина набора с пробелами. Знак без контура не подменяется системным шрифтом.</p>
+<p>У строк словаря нет подтверждённых размеров виджета. Задайте их вручную или выберите изображение для сравнения. Такая связь остаётся предположением. Если у ресурса нет текста, перевод можно оставить пустым. Ширина и высота не подтверждают смысл перевода, отсутствие пересечений с другими элементами или поведение штатного рендерера.</p></details>
+<details><summary>Алфавит и акценты</summary><svg viewBox="0 0 1600 148" id="letters"></svg>
+<p>Для проверки французского введите, например, «L’été à Noël». Переключатель NFD разделяет составные знаки. Лигатуры œ и æ остаются отдельными символами. Положение диакритики требует визуальной проверки.</p></details>
+<svg id="measure"></svg>
+</main>
+<script>
+"use strict";
+const records=/*RECORDS*/null, faces=/*FACES*/null;
+const $=id=>document.getElementById(id);
+if(!records)document.querySelector('main').textContent='Это шаблон. Запустите audit.py и откройте output/panel.html.';
+else start();
+function start(){
+const labels={1081:['平均车速','Средняя скорость'],1082:['平均油耗','Средний расход'],1083:['本次总计耗时','Время поездки'],1084:['本次行驶里程','Пробег за поездку'],1086:['km','км'],1087:['km/h','км/ч'],1088:['L/100km','л/100 км'],1089:['min','мин'],1158:['智能','Умный'],1159:['经济','Эко'],1160:['舒适','Комфорт'],1161:['运动','Спорт'],1248:['确认','ОК'],1249:['否','Нет'],1250:['否','Нет'],1251:['是','Да']};
+const all=new Map(records.map(r=>[r.id,r])), key='sx11.review.778802b9.v2';
+const numeric=['cap','dx','dy','width','height'], fields=[...numeric,'translation','font','nfd','bind'];
+let saved={}, current=all.get('R1161'), list=[], checks=new Map(), glyphCache=[new Map(),new Map()];
+const slot=r=>r.id.slice(1), name=r=>r.w?(labels[slot(r)]?.[0]||''):r.text;
+const title=r=>r.w?r.group+' №'+slot(r)+' · '+r.w+'×'+r.h+' · '+(r.mask?'A':'')+r.bpp+' '+name(r):r.id+' · '+(r.text||'пустая позиция');
+const defaults=r=>({font:'0',cap:16,dx:0,dy:0,width:0,height:0,bind:'',nfd:false,translation:r.w?labels[slot(r)]?.[1]||'':''});
+function clean(r,s){
+ const x=defaults(r);
+ for(const k of numeric){const v=Number(s[k]);if(Number.isInteger(v)&&v>=+$(k).min&&v<=+$(k).max)x[k]=v}
+ if(typeof s.translation==='string')x.translation=s.translation.slice(0,1000);
+ if(s.font==='1')x.font='1';
+ if(s.nfd===true)x.nfd=true;
+ if(!r.w&&all.get(s.bind)?.w)x.bind=s.bind;
+ return x;
+}
+function load(data){
+ const next={};
+ for(const [id,s] of Object.entries(data)){if(all.has(id)&&s&&typeof s==='object')next[id]=clean(all.get(id),s)}
+ saved=next;
+}
+function store(){
+ try{localStorage.setItem(key,JSON.stringify(saved))}catch{$('storage').textContent='Хранилище браузера недоступно. Используйте JSON.'}
+}
+try{load(JSON.parse(localStorage.getItem(key)||'{}'))}catch{$('storage').textContent='Для сохранения используйте JSON.'}
+function glyph(c,face){
+ const cache=glyphCache[face];
+ if(cache.has(c))return cache.get(c);
+ const g=faces[face][c];
+ if(!g)return null;
+ const [step,len,raw]=g, bytes=Uint8Array.from(atob(raw),s=>s.charCodeAt(0));
+ const data=new DataView(bytes.buffer);
+ let path='', pos=len;
+ for(let i=0;i<len;i++){
+   const op=bytes[i];path+=({0:'Z',2:'M',4:'L',10:'Q'})[op];
+   for(let j=0;j<({0:0,2:2,4:2,10:4})[op];j++){path+=' '+data.getFloat32(pos,true);pos+=4}
+ }
+ const pair=[step,path];cache.set(c,pair);return pair;
+}
+function line(text,face,size,x,y){
+ const scale=size/3.88, chars=Array.from(text,c=>glyph(c,face)).filter(Boolean);
+ const width=chars.reduce((v,[advance])=>v+advance,0);
+ let left=-width/2;
+ const paths=chars.map(([step,d])=>{const old=left;left+=step;return d?'<path transform="translate('+old+' 0)" d="'+d+'"/>':''}).join('');
+ return {width:width*scale,svg:'<g fill-rule="evenodd" transform="translate('+x+' '+y+') scale('+scale+' '+(-scale)+')">'+paths+'</g>'};
+}
+function layout(text,s){
+ const lines=text.split('\n'), size=s.cap;
+ let missing=new Set(),advance=0,svg='';
+ lines.forEach((v,i)=>{
+   for(const c of v)if(!glyph(c,s.font))missing.add(c);
+   const a=line(v,s.font,size,s.dx,s.dy+size*.38+(i-(lines.length-1)/2)*size*1.48);
+   advance=Math.max(advance,a.width);svg+=a.svg;
+ });
+ $('measure').innerHTML='<g>'+svg+'</g>';
+ const box=$('measure').firstChild.getBBox();
+ return {svg,advance,missing:Array.from(missing),box,
+   left:Math.min(s.dx-advance/2,box.x),right:Math.max(s.dx+advance/2,box.x+box.width),
+   top:box.y,bottom:box.y+box.height};
+}
+const messages={empty:'Без перевода',unknown:'Размер области неизвестен',missing:'Отсутствуют символы',over:'Выход за рамку',marks:'Проверить диакритику',fit:'В пределах рамки'};
+function check(r,s){
+ const ref=r.w?r:all.get(s.bind),w=ref?.w||s.width,h=ref?.h||s.height;
+ const text=s.nfd?Array.from(s.translation,c=>glyph(c,s.font)?c:c.normalize('NFD')).join(''):s.translation;
+ const a=layout(text,s);
+ const delta=w&&h?[-w/2-a.left,a.right-w/2,-h/2-a.top,a.bottom-h/2].map(v=>Math.max(0,v)):[];
+ const over=delta.some(v=>v>.00001), marks=/\p{M}/u.test(text);
+ const state=!text.trim()?'empty':a.missing.length?'missing':!w||!h?'unknown':over?'over':marks?'marks':'fit';
+ return {...a,state,ref,w,h,delta,marks,over};
+}
+function image(r,w,h){
+ const file=(r.group==='MCU'?'internal/':'external/')+slot(r).padStart(4,'0')+'.png';
+ const attrs=' x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'"';
+ const img='<image href="'+file+'"'+attrs+'/>';
+ if(!r.mask)return img;
+ return '<defs><mask id="mono" maskUnits="userSpaceOnUse"'+attrs+'>'+img+'</mask></defs><rect'+attrs+' fill="'+$('accent').value+'" mask="url(#mono)"/>';
+}
+function render(r,s,a){
+ const original=a.ref?null:layout(r.text,{...s,dx:0,dy:0});
+ const w=a.w,h=a.h, bounded=w&&h, ink=$('ink').value;
+ const hx=Math.max(20,w/2,-a.left,a.right,-(original?.left||0),original?.right||0)*1.12;
+ const hy=Math.max(12,h/2,-a.top,a.bottom,-(original?.top||0),original?.bottom||0)*1.22;
+ const frame=bounded?'<rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'"':'';
+ const outline=frame?frame+' stroke="#7495ab" stroke-dasharray="4 3" vector-effect="non-scaling-stroke" fill="none"/>':'';
+ for(const id of ['before','after'])$(id).setAttribute('viewBox',[-hx,-hy,2*hx,2*hy].join(' '));
+ $('before').innerHTML=(original?'<g fill="'+$('accent').value+'">'+original.svg+'</g>':image(a.ref,w,h))+outline;
+ $('after').innerHTML=(bounded?'<defs><clipPath id="region">'+frame+'/></clipPath></defs><g fill="#ff6845">'+a.svg+'</g>':'')+
+ '<g fill="'+ink+'" '+(bounded?'clip-path="url(#region)"':'')+'>'+a.svg+'</g>'+outline;
+ $('fit').textContent=messages[a.state]+(a.over&&a.state!=='over'?' · выход за рамку':'');
+ $('fit').className=a.state==='fit'?'ok':a.state==='missing'||a.over?'bad':'warn';
+ const notes=[];
+ if(a.state!=='empty')notes.push('Контур '+a.box.width.toFixed(1)+' × '+a.box.height.toFixed(1)+' px · ширина набора '+a.advance.toFixed(1)+' px');
+ if(bounded)notes.push('Рамка '+w+' × '+h+' px'+(r.w?'':' · задана вручную'));
+ if(a.over)notes.push('За границей: '+a.delta.map((v,i)=>v>.00001?['слева','справа','сверху','снизу'][i]+' '+(Math.ceil(v*100)/100)+' px':'').filter(Boolean).join(', '));
+ if(a.missing.length)notes.push('Нет глифов: '+a.missing.map(c=>c+' U+'+c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')).join(', '));
+ if(a.marks)notes.push('Наложение знаков нужно проверить визуально.');
+ if(!bounded)notes.push('Без размеров можно сравнить форму, но подтвердить размещение нельзя.');
+ $('note').textContent=notes.join('\n');
+ $('shrink').disabled=!bounded||!!a.missing.length||!a.over||a.state==='empty';
+}
+function dashboard(){
+ const km=+$('speed').value,rpm=+$('rpm').value,color=$('ink').value,accent=$('accent').value;
+ const text=(v,x,y,n,c=color)=>'<g fill="'+c+'">'+line(String(v),$('font').value,n,x,y).svg+'</g>';
+ $('km').value=km+' км/ч';$('rev').value=rpm+' об/мин';
+ let svg=text(km,385,293,157)+text('км/ч',385,370,32,accent);
+ svg+='<rect x="824" y="223" rx="9" width="872" height="34" fill="#30475f"/><rect x="824" y="223" rx="9" width="'+872*rpm/8000+'" height="34" fill="'+accent+'"/>';
+
+ $('screen').innerHTML=svg;
+ const ru='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
+ $('letters').innerHTML=text(ru,800,56,42)+text(ru.toLowerCase(),800,121,42);
+}
+function summary(){
+ const counts={};
+ for(const a of checks.values())counts[a.state]=(counts[a.state]||0)+1;
+ $('stats').textContent=Object.keys(messages).map(k=>messages[k]+' — '+(counts[k]||0)).join('　·　');
+}
+function batch(){
+ checks.clear();
+ for(const r of records)checks.set(r.id,check(r,saved[r.id]||defaults(r)));
+ summary();
+}
+function sync(){
+ const r=current,s=saved[r.id]||defaults(r);
+ $('width').disabled=$('height').disabled=!!s.bind;
+ const a=check(r,s);checks.set(r.id,a);render(r,s,a);dashboard();summary();
+ if(s.bind){$('width').value=a.w;$('height').value=a.h}
+}
+function select(r){
+ current=r;$('pick').value=r.id;
+ const s=saved[r.id]||defaults(r);
+ for(const k of fields)if(k==='nfd')$(k).checked=s[k];else $(k).value=s[k]===0&&['width','height'].includes(k)?'':s[k];
+ $('bounds').style.display=r.w?'none':'grid';
+ $('source').textContent=name(r);
+ $('details').textContent=r.w?(r.mask?'Одноканальная маска':'Растровое изображение')+' · '+r.w+' × '+r.h+' px · '+r.group:'Текстовая запись · '+r.id+' · исходная область не установлена';
+ sync();
+}
+function edit(){
+ const vals=Object.fromEntries(fields.map(k=>[k,k==='nfd'?$(k).checked:$(k).value]));
+ if(vals.bind){vals.width=0;vals.height=0}
+ saved[current.id]=clean(current,vals);store();sync();
+}
+const problem=r=>['over','missing','marks','unknown'].includes(checks.get(r.id).state);
+function rebuild(){
+ const q=$('search').value.toLowerCase().replaceAll('×','x'),g=$('group').value;
+ list=records.filter(r=>(!g||g===r.group||g==='mask'&&r.mask||g==='edit'&&saved[r.id]||g==='issue'&&problem(r)||g==='labels'&&r.w&&labels[slot(r)])&&
+ (title(r)+' '+r.id+' '+(saved[r.id]||defaults(r)).translation).toLowerCase().replaceAll('×','x').includes(q));
+ $('pick').replaceChildren(...list.map(r=>new Option(title(r),r.id)));
+ $('count').textContent=list.length+' / '+records.length;
+ $('work').hidden=!list.length;
+ $('next').disabled=$('prev').disabled=!list.length;
+ if(list.length)select(list.includes(current)?current:list[0]);
+}
+function download(data,type,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+$('export').onclick=()=>{
+ batch();
+ const rows=[['id','original','translation','font','cap','dx','dy','nfd','reference','width','height','status','left','right','top','bottom','missing','advance','ink_width','ink_height']];
+ for(const r of records){
+  const s=saved[r.id]||defaults(r),a=checks.get(r.id);
+  rows.push([r.id,name(r),s.translation,+s.font+1,s.cap,s.dx,s.dy,s.nfd,s.bind,a.w||'',a.h||'',messages[a.state],...(a.delta.length?a.delta.map(v=>Math.ceil(v*100)/100):['','','','']),a.missing.join(''),a.advance.toFixed(2),a.box.width.toFixed(2),a.box.height.toFixed(2)]);
+ }
+ const quote=v=>{let str=String(v);if(typeof v==='string'&&/^\s*[=+@-]/.test(str))str="'"+str;return '"'+str.replaceAll('"','""')+'"'};
+ download('\uFEFF'+rows.map(row=>row.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8','sx11-fit.csv');
+};
+$('backup').onclick=()=>download(JSON.stringify({format:key,entries:saved},null,2),'application/json','sx11-drafts.json');
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const file=$('file').files[0];if(!file)return;
+ try{const v=JSON.parse(await file.text());if(v.format!==key||!v.entries)throw Error();
+ load({...saved,...v.entries});store();batch();rebuild();$('storage').textContent='Черновики загружены.'}
+ catch{$('storage').textContent='Не удалось прочитать JSON этого проекта.'}
+ $('file').value='';
+};
+$('bind').append(...records.filter(r=>r.w).map(r=>new Option(title(r),r.id)));
+for(const k of fields)$(k).oninput=edit;
+$('bind').oninput=()=>{if(!$('bind').value){$('width').value='';$('height').value=''}edit()};
+for(const k of ['speed','rpm','ink','accent'])$(k).oninput=()=>{if(list.length)sync();else dashboard()};
+$('reset').onclick=()=>{delete saved[current.id];store();select(current)};
+$('shrink').onclick=()=>{
+ const s={...(saved[current.id]||defaults(current))};
+ for(let n=s.cap-1;n>=1;n--){s.cap=n;if(!check(current,s).over){$('cap').value=n;edit();return}}
+ $('note').textContent+='\nС этим сдвигом подобрать размер не получилось.';
+};
+$('problem').onclick=()=>{
+ const i=records.indexOf(current),r=records.slice(i+1).concat(records.slice(0,i+1)).find(problem);
+ if(!r){$('note').textContent+='\nСреди заполненных записей проблем нет.';return}
+ $('group').value='';$('search').value='';current=r;rebuild();
+};
+$('batch').onclick=()=>{batch();rebuild()};
+$('search').oninput=$('group').onchange=rebuild;
+$('pick').onchange=()=>select(all.get($('pick').value));
+for(const [id,step] of [['prev',-1],['next',1]])$(id).onclick=()=>select(list[(list.indexOf(current)+step+list.length)%list.length]);
+batch();rebuild();
+}
+</script></html>

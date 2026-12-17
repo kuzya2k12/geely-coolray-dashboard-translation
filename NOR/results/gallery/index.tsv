@@ -1,0 +1,8 @@
+файл	плиток	первый	последний	байт
+gallery_large_01.jpg	20	0x00300000	0x00F0745C	50952
+gallery_large_02.jpg	8	0x00F85D98	0x051746D0	31820
+gallery_medium_01.jpg	16	0x04CB7000	0x0525DF00	54187
+gallery_small_01.jpg	100	0x04D2B284	0x04D5B2B8	180802
+gallery_small_02.jpg	100	0x04D5B78C	0x04D8BA2C	181715
+gallery_small_03.jpg	100	0x04D8CA38	0x052010D8	181442
+gallery_small_04.jpg	23	0x052022EC	0x05272C98	28760

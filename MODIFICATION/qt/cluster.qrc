@@ -1,0 +1,8 @@
+<RCC>
+  <qresource prefix="/sx11">
+    <file>Cluster.qml</file>
+    <file>ClusterForm.ui.qml</file>
+    <file>assets/Day.png</file>
+    <file>assets/Roadworks.png</file>
+  </qresource>
+</RCC>

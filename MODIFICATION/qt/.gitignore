@@ -1,0 +1,4 @@
+/assets/*.png
+*.user*
+.qtcreator/
+/edits/
