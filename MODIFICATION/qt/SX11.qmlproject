@@ -1,0 +1,12 @@
+import QmlProject 1.3
+
+Project {
+    mainFile: "Cluster.qml"
+    QDS.mainUiFile: "ClusterForm.ui.qml"
+    QmlFiles { directory: "." }
+    ImageFiles { directory: "assets" }
+    QDS.qtForMCUs: true
+    QDS.qt6Project: true
+    QDS.qdsVersion: "4.5"
+    QDS.quickVersion: "6.7"
+}
